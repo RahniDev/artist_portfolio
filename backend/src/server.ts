@@ -31,7 +31,7 @@ app.use(morgan('dev'))
 
 await connectDB();
 
-app.set("trust proxy", process.env.NODE_ENV === "production");
+app.set("trust proxy", process.env.NODE_ENV === "development");
 
 app.use(cookieParser())
 app.use((req, res, next) => {
@@ -43,7 +43,7 @@ app.use((req, res, next) => {
 
 app.use(cors({
   origin: [
-    "http://localhost:5173",
+    "http://localhost:5174",
     "https://artist-ecommerce.vercel.app"
   ],
   credentials: true,

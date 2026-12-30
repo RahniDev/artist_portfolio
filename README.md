@@ -1,6 +1,6 @@
 # Full Stack Ecommerce Website
 
-[View my live ecommerce site.](https://artist-ecommerce.vercel.app/)
+[View my live artist portfolio site.](https://sakaridemeis.com)
 
 ### Technical Info
 
@@ -16,15 +16,11 @@ Deployment:
 
 ### Features
 
-- User Dashboard (update profile details & view order history)
 - Admin Dashboard (Create, update & delete products, create categories, view orders & update order status)
-- Checkout (payment with Braintree)
-- Emails to user and admin after every order placed
-- Email to user when order is shipped
 - Multiple image upload 
-- Thumbnails and modal on product page
-- Related products section on product page
-- Product breadcrumbs
+- Thumbnails and modal on individual painting page
+- Similar paintings section on individual painting page
+- Breadcrumbs
 - React multi-language translation using I18n
 - Translation of product names using DeepL
 - Newsletter signup form - Mailchimp
