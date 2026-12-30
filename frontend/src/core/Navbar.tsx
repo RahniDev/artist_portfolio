@@ -5,7 +5,6 @@ import {
   Toolbar,
   Box,
   IconButton,
-  Badge,
   Menu,
   MenuItem,
   List,
@@ -16,7 +15,6 @@ import {
   useTheme,
 } from "@mui/material";
 import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import Drawer from "@mui/material/Drawer";
 import { useSelector, useDispatch } from "react-redux";
@@ -44,8 +42,6 @@ const Navbar: React.FC<NavbarProps> = ({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const { user } = useSelector((state: RootState) => state.auth);
-  const cartItems = useSelector((state: RootState) => state.cart.items);
-  const cartCount = cartItems.reduce((total, item) => total + (item.count ?? 1), 0);
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
@@ -96,15 +92,6 @@ const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <ListItemText primary="About" />
-          </ListItemButton>
-        </ListItem>
-
-        <ListItem disablePadding>
-          <ListItemButton onClick={() => {
-            navigate("/shop");
-            setDrawerOpen(false);
-          }}>
-            <ListItemText primary="Shop" />
           </ListItemButton>
         </ListItem>
 
@@ -166,7 +153,6 @@ const Navbar: React.FC<NavbarProps> = ({
         )}
       </Box>
       <NavLink to="/about" style={linkStyle}>About</NavLink>
-      <NavLink to="/collect" style={linkStyle}>Collect</NavLink>
       <NavLink to="/contact" style={linkStyle}>Contact</NavLink>
     </Box>
   );
@@ -203,7 +189,7 @@ const Navbar: React.FC<NavbarProps> = ({
         {/* RIGHT */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 2, minWidth: 120, justifyContent: "flex-end"}}>
           <LangToggle textColor={textColor} />
-          {user ? (
+          {user?.role === 1 && (
             <>
               <IconButton onMouseEnter={handleMouseEnter} sx={{ color: textColor }}>
                 <Person2OutlinedIcon fontSize="medium" />
@@ -218,15 +204,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     onMouseLeave: handleMouseLeave,
                   },
                 }}>
-                {user?.role === 0 && (
-                  <MenuItem onClick={() => {
-                    navigate("/user/dashboard");
-                    handleMouseLeave();
-                  }}>
-                    Dashboard
-                  </MenuItem>
-                )}
-                {user?.role === 1 && (
+                 
                   <MenuItem sx={{
                     "&.Mui-focusVisible": {
                       backgroundColor: "transparent",
@@ -237,24 +215,14 @@ const Navbar: React.FC<NavbarProps> = ({
                   }} onClick={() => { navigate("/admin/dashboard"); handleMouseLeave(); }}>
                     Admin
                   </MenuItem>
-                )}
+                
                 <MenuItem onClick={handleSignout}>Sign Out</MenuItem>
               </Menu>
             </>
-          ) : (
-            <IconButton component={NavLink} to="/signin" sx={{ color: textColor }}>
-              <Person2OutlinedIcon fontSize="medium" />
-            </IconButton>
-          )}
-
-          <IconButton component={NavLink} to="/cart" sx={{ color: textColor }}>
-            <Badge badgeContent={cartCount} color="error">
-              <ShoppingCartOutlinedIcon />
-            </Badge>
-          </IconButton>
+       
+                )}
         </Box>
       </Toolbar>
-
       <MobileDrawer />
     </AppBar>
   );

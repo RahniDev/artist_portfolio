@@ -13,7 +13,6 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import AdminStats from "./AdminStats";
 
 const AdminDashboard: React.FC = () => {
   const auth = isAuthenticated();
@@ -70,7 +69,6 @@ const AdminDashboard: React.FC = () => {
         </Grid>
 
         <Grid size={{ xs: 12, md: 6, lg: 4 }}>
-          <AdminStats />
         </Grid>
       </Grid>
     </Layout>

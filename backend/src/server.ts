@@ -43,8 +43,8 @@ app.use((req, res, next) => {
 
 app.use(cors({
   origin: [
-    "http://localhost:5174",
-    "https://artist-ecommerce.vercel.app"
+    "http://localhost:5173",
+    "https://sakaridemeis.com"
   ],
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],

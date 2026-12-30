@@ -55,7 +55,6 @@ const Footer: React.FC<FooterProps> = ({
                     <Typography variant="h6" gutterBottom>Help</Typography>
                     <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
                         <li><Link component={RouterLink} color={textColor} to="/contact" underline="hover">Contact</Link></li>
-                        <li><Link component={RouterLink} color={textColor} to="/shipping-returns" underline="hover">Shipping & Returns</Link></li>
                         <li><Link component={RouterLink} color={textColor} to="/privacy-policy" underline="hover">Privacy Policy</Link></li>
                     </Box>
 

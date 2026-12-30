@@ -1,4 +1,4 @@
-# Full Stack Ecommerce Website
+# Full Stack Artist Portfolio Website
 
 [View my live artist portfolio site.](https://sakaridemeis.com)
 

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import ProductImage from "./ShowImage";
 import type { CardProps } from "../types";
 import { Card, CardContent, Typography, Box, Stack } from "@mui/material";
-import SoldBadge from "./SoldBadge";
 
 const ProductCard: React.FC<CardProps> = ({
     product,

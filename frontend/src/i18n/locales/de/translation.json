@@ -1,6 +1,6 @@
 {
   "explore_work": "Entdecke die Werke",
-   "enter_each_collection": "Betritt jede Werkgruppe wie einen eigenen Galerieraum.",
+  "enter_each_collection": "Betritt jede Werkgruppe wie einen eigenen Galerieraum.",
   "add_to_cart": "Erwerben",
   "added_to_collection": "Zur Sammlung hinzugefügt",
   "similar_paintings": "Ähnliche Gemälde",
@@ -35,7 +35,7 @@
   "home": "Startseite",
   "shop": "Shop",
   "cart": "Warenkorb",
-  "about_text": " dem dieser unaussprechliche Zustand Gestalt annimmt. Ihre Arbeit erforscht die Spannungen zwischen Leben und Tod, Realität und Erinnerung sowie der materiellen Welt und dem, was darüber hinausgeht.\n\nSakaris Kunst wird für ihre Tiefe, Sensibilität und intuitive Resonanz anerkannt. Durch ihre Gemälde lädt sie den Betrachter zu einer stillen Kontemplation ein. Für Sakari ist Malen ein roher, natürlicher und zutiefst emotionaler Akt – ein Ausdruck, der sich sowohl rein als auch lebendig anfühlt.",
+  "about_text": "Ich bin eine zeitgenössische expressive Künstlerin. Meine Gemälde werden weder im Voraus geplant noch entworfen; sie entstehen aus stiller Achtsamkeit statt aus einer festen Absicht heraus, sodass jedes Werk offen bleibt für das, was sich auf natürliche Weise entfaltet.",
   "privacy_policy_header": "Datenschutzrichtlinie",
   "privacy_policy_intro": "Diese Datenschutzrichtlinie erklärt, wie Sakari De-Meis die persönlichen Informationen sammelt, verwendet und schützt, die Sie bei der Nutzung ihrer Website und Dienstleistungen bereitstellen. Durch die Erstellung eines Kontos, den Kauf oder die Anmeldung für ihren Newsletter stimmen Sie den in dieser Richtlinie beschriebenen Bedingungen zu.",
   "privacy_policy_info": "Wir sammeln Informationen, die Sie uns direkt bereitstellen, einschließlich: vollständiger Name, E-Mail-Adresse, Lieferadresse, Rechnungsadresse, Telefonnummer, Bestellhistorie und Kontoeinstellungen. Wir sammeln auch automatisch begrenzte technische Daten wie Ihre IP-Adresse, Browsertyp und besuchte Seiten auf dieser Website, um Ihre Erfahrung auf unserer Seite zu verbessern.",
@@ -44,7 +44,7 @@
   "privacy_policy_sharing": "Wir verkaufen, vermieten, handeln oder teilen Ihre persönlichen Informationen nicht mit Dritten für Marketing- oder kommerzielle Zwecke. Die einzige Ausnahme ist die Weitergabe von streng notwendigen Daten an Dienstleister, die uns bei der Betrieb unterstützen (z.B. Lieferdienste, die Ihre Lieferadresse benötigen, oder der Zahlungsabwickler). Diese Parteien sind vertraglich verpflichtet, Ihre Daten sicher zu halten und dürfen sie nur für den spezifischen Zweck der Erfüllung Ihrer Bestellung verwenden.",
   "privacy_policy_newsletter": "Wenn Sie unseren Newsletter abonnieren, sammeln und speichern wir Ihre E-Mail-Adresse, um Ihnen Updates, Aktionen und Neuigkeiten über unseren Laden zu senden. Sie können sich jederzeit abmelden, indem Sie auf den 'Abmelden'-Link in jeder E-Mail klicken oder uns direkt kontaktieren. Wir werden Ihre E-Mail-Adresse umgehend aus unserer Mailingliste entfernen.",
   "privacy_policy_data": "Wir bewahren Ihre Konto- und Bestellinformationen so lange auf, wie Ihr Konto aktiv ist oder wie es zur Bereitstellung von Dienstleistungen erforderlich ist. Wenn Sie die Löschung Ihres Kontos beantragen, werden wir Ihre persönlichen Daten innerhalb von 30 Tagen entfernen, außer in Fällen, in denen wir gesetzlich verpflichtet sind, bestimmte Aufzeichnungen aufzubewahren (z.B. Finanz-/Steuerunterlagen).",
-  "privacy_policy_rights": "Sie haben das Recht: auf Ihre persönlichen Daten zuzugreifen, ungenaue Daten zu korrigieren, die Löschung von Daten zu beantragen, die Einwilligung (Newsletter) zu widerrufen und Datenportabilität zu verlangen. Um eines dieser Rechte auszuüben, kontaktieren Sie uns über das Kontaktformular auf https://www.sakaridemeis.com/contact." ,
+  "privacy_policy_rights": "Sie haben das Recht: auf Ihre persönlichen Daten zuzugreifen, ungenaue Daten zu korrigieren, die Löschung von Daten zu beantragen, die Einwilligung (Newsletter) zu widerrufen und Datenportabilität zu verlangen. Um eines dieser Rechte auszuüben, kontaktieren Sie uns über das Kontaktformular auf https://www.sakaridemeis.com/contact.",
   "privacy_policy_cookies": "Wir verwenden essentielle Cookies, um Ihren Warenkorb funktionsfähig zu halten und Sie eingeloggt zu halten. Sie können Cookies in Ihren Browsereinstellungen deaktivieren, obwohl dies die Funktionalität der Seite beeinträchtigen kann.",
   "privacy_policy_security": "Wenn Sie Fragen zu dieser Datenschutzrichtlinie oder Ihren persönlichen Daten haben, wenden Sie sich bitte über das Kontaktformular auf https://www.sakaridemeis.com/contact an uns."
 }
