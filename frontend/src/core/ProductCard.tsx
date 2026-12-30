@@ -36,8 +36,6 @@ const ProductCard: React.FC<CardProps> = ({
 The paintings themselves remain discoverable only through their collections.
 Archive = a page showing everything
 
-Put comma in the price.
-
 "View work":
 with a very subtle underline appearing only on hover.
 
@@ -72,8 +70,6 @@ The title should naturally draw the eye first.      */}
                                 </Typography>
                             )}
                         </Box>
-
-                        <SoldBadge quantity={product.quantity} />
                     </Stack>
                 </CardContent>
             </Box>

@@ -33,12 +33,6 @@ const Category = () => {
   if (!category) return null;
   const products = category.products || [];
 
-  /*
-Body copy 16–18px.
-Lots of white space.
-*/
- 
-
   const bgColor = categoryColors[category.name] || "#FFFFFF";
   const textColor = categoryTextColors[category.name] || "#222020"
   const secondaryColor = secondaryTextColors[category.name] || "#333333"

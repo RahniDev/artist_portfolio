@@ -31,6 +31,7 @@ const EntrancePage = () => {
             }}>
                 <Analytics />
                 <Box
+                    onClick={handleEnter}
                     component="img"
                     src={hero}
                     alt="Hero"

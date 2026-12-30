@@ -5,8 +5,6 @@ import {
   Toolbar,
   Box,
   IconButton,
-  Menu,
-  MenuItem,
   List,
   ListItem,
   ListItemButton,
@@ -14,12 +12,8 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import Person2OutlinedIcon from "@mui/icons-material/Person2Outlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import Drawer from "@mui/material/Drawer";
-import { useSelector, useDispatch } from "react-redux";
-import type { RootState } from "../redux/store";
-import { clearAuth } from "../redux/slices/authSlice";
 import LangToggle from "./LangToggle";
 import type { Category, NavbarProps } from "../types";
 import { getCategories } from "./apiCore";
@@ -34,30 +28,13 @@ const Navbar: React.FC<NavbarProps> = ({
     textDecoration: "none",
   };
   const navigate = useNavigate();
-  const dispatch = useDispatch();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
-  const { user } = useSelector((state: RootState) => state.auth);
 
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(e.currentTarget);
-  };
-
-  const handleMouseLeave = () => {
-    setAnchorEl(null);
-  };
-
-  const open = Boolean(anchorEl);
-
-  const handleSignout = () => {
-    dispatch(clearAuth());
-    navigate("/");
-  };
 
   useEffect(() => {
     const loadCategories = async () => {
@@ -187,42 +164,8 @@ const Navbar: React.FC<NavbarProps> = ({
         {isMobile && <Box sx={{ flexGrow: 1 }} />}
 
         {/* RIGHT */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2, minWidth: 120, justifyContent: "flex-end"}}>
           <LangToggle textColor={textColor} />
-          {user?.role === 1 && (
-            <>
-              <IconButton onMouseEnter={handleMouseEnter} sx={{ color: textColor }}>
-                <Person2OutlinedIcon fontSize="medium" />
-              </IconButton>
-              <Menu anchorEl={anchorEl}
-                disableAutoFocus
-                disableEnforceFocus
-                open={open}
-                onClose={handleMouseLeave}
-                slotProps={{
-                  paper: {
-                    onMouseLeave: handleMouseLeave,
-                  },
-                }}>
-                 
-                  <MenuItem sx={{
-                    "&.Mui-focusVisible": {
-                      backgroundColor: "transparent",
-                    },
-                    "&.Mui-selected": {
-                      backgroundColor: "transparent",
-                    },
-                  }} onClick={() => { navigate("/admin/dashboard"); handleMouseLeave(); }}>
-                    Admin
-                  </MenuItem>
-                
-                <MenuItem onClick={handleSignout}>Sign Out</MenuItem>
-              </Menu>
-            </>
-       
-                )}
-        </Box>
-      </Toolbar>
+         </Toolbar>
       <MobileDrawer />
     </AppBar>
   );

@@ -65,9 +65,6 @@ const Footer: React.FC<FooterProps> = ({
                     <IconButton component="a" href="https://instagram.com/sakari.artist" target="_blank" rel="noopener noreferrer" sx={{ color: textColor }}>
                         <InstagramIcon />
                     </IconButton>
-                    <Typography variant="body2" sx={{ mt: 1 }}>
-                        <strong>T.&nbsp;</strong>+33 1 23 45 67 89
-                    </Typography>
                 </Grid>
 
             </Grid>

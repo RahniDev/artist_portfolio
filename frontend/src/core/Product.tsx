@@ -6,13 +6,10 @@ import { fetchProduct, clearProduct } from "../redux/slices/productSlice";
 import { useTranslation } from "react-i18next";
 import Layout from "./Layout";
 import ProductCard from "./ProductCard";
-import SoldBadge from "./SoldBadge";
-import AddToCartButton from "./AddToCartButton";
 import ProductBreadcrumbs from "./ProductBreadcrumbs";
 import ProductImage from "./ShowImage";
 import { Box, Typography, Grid } from "@mui/material";
 import ImageModal from "./ImageModal";
-import { toCartItem } from "../redux/slices/cartSlice";
 import Loader from './Loader'
 
 const Product: React.FC = () => {
@@ -94,25 +91,6 @@ const pageBackground = "rgb(250, 250, 250)";
                   <Typography sx={{ whiteSpace: "pre-wrap", my: 2 }} variant="body1" color="text.primary">
                     {product.size}
                   </Typography>
-
-                  <SoldBadge quantity={product.quantity} />
-                  {product.quantity > 0 && (
-                    <>
-                      <Typography
-                        variant="h5"
-                        color="success.main"
-                        fontWeight="bold"
-                        mb="10px"
-                        mt="20px"
-                      >
-                        € {product.price}
-                      </Typography>
-
-                      <AddToCartButton
-                        product={toCartItem(product)}
-                        redirect={false}
-                        aria-label="Collect"
-                      />  </>)}
                 </Grid>
               </Grid>
             </Box>
