@@ -46,6 +46,7 @@ const AddProduct: React.FC = () => {
   const [parentCategory, setParentCategory] = useState("");
   const [selectedSubcategory, setSelectedSubcategory] = useState("");
   const [titleType, setTitleType] = useState<"untitled" | "custom">("untitled");
+  const [sizeType, setSizeType] = useState<"standard" | "custom">("standard");
 
   const [values, setValues] = useState<AddProductValues>({
     name: "Untitled",
@@ -250,6 +251,7 @@ const AddProduct: React.FC = () => {
       URL.revokeObjectURL(preview);
     });
     setTitleType("untitled");
+    setSizeType("standard");
     setParentCategory("");
     setSelectedSubcategory("");
     setImgPreviews([]);
@@ -359,7 +361,7 @@ const AddProduct: React.FC = () => {
         }, ready to add a new painting?`}
     >
       <Container maxWidth="md">
-        <Box sx={{ mt: 4}}>
+        <Box sx={{ mt: 4 }}>
           <Loader loading={loading} />
 
           {createdProduct && (
@@ -580,10 +582,32 @@ const AddProduct: React.FC = () => {
 
             <FormControl fullWidth>
               <InputLabel>Size</InputLabel>
+
               <Select
-                value={size}
+                value={sizeType === "custom" ? "custom" : size}
                 label="Size"
-                onChange={handleSelectChange("size")}
+                onChange={(event) => {
+                  const value = event.target.value;
+
+                  if (value === "custom") {
+                    setSizeType("custom");
+                    formData.current?.set("size", "");
+
+                    setValues((previous) => ({
+                      ...previous,
+                      size: "",
+                    }));
+                  } else {
+                    setSizeType("standard");
+
+                    formData.current?.set("size", value);
+
+                    setValues((previous) => ({
+                      ...previous,
+                      size: value,
+                    }));
+                  }
+                }}
               >
                 <MenuItem value="">
                   <em>Please select</em>
@@ -594,8 +618,23 @@ const AddProduct: React.FC = () => {
                     {paintingSize}
                   </MenuItem>
                 ))}
+
+                <MenuItem value="custom">
+                  Custom size
+                </MenuItem>
               </Select>
             </FormControl>
+
+            {sizeType === "custom" && (
+              <TextField
+                label="Custom painting size"
+                placeholder="e.g. 45 x 60 cm, 18 x 24 inches"
+                value={size}
+                onChange={handleInputChange("size")}
+                fullWidth
+                required
+              />
+            )}
 
             <FormControl fullWidth>
               <InputLabel>Framing</InputLabel>

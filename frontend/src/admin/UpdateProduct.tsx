@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, SubmitEvent } from "react";
 import { useParams, useNavigate, Navigate } from "react-router-dom";
@@ -28,19 +29,40 @@ import {
 import type { SelectChangeEvent } from "@mui/material/Select";
 import ShowImage from "../core/ShowImage";
 
+const STANDARD_SIZES = [
+    "26cm X 36cm",
+    "30cm X 26cm",
+    "30cm X 30cm",
+    "30cm X 42cm",
+    "31cm X 41cm",
+    "36cm x 51cm",
+    "36cm x 26cm",
+    "38cm x 46cm",
+    "40cm x 40cm",
+    "41cm x 31cm",
+    "41cm x 51cm",
+    "46cm x 61cm",
+    "46cm x 55cm",
+    "50cm x 50cm",
+    "50cm x 61cm",
+    "51cm x 36cm",
+    "51cm x 41cm",
+    "55cm x 46cm",
+    "60cm x 60cm",
+    "61cm x 46cm",
+    "61cm x 50cm",
+    "73cm x 116cm",
+];
+
 const UpdateProduct = () => {
     const { productId } = useParams<{ productId: string }>();
     const navigate = useNavigate();
     const auth = isAuthenticated();
 
-    if (!auth) {
-        return <Navigate to="/signin" replace />;
-    }
-
-    const { user, token } = auth;
-
+    const [sizeType, setSizeType] = useState<"standard" | "custom">("standard");
     const [photosPreview, setPhotosPreview] = useState<string[]>([]);
     const [product, setProduct] = useState<IProduct | null>(null);
+
     const [values, setValues] = useState<UpdateProductValues>({
         name: "",
         price: "",
@@ -78,6 +100,7 @@ const UpdateProduct = () => {
 
     const formData = useRef<FormData | null>(null);
 
+    // Load product and categories
     useEffect(() => {
         if (!productId) return;
 
@@ -89,12 +112,14 @@ const UpdateProduct = () => {
         init();
     }, [productId]);
 
+    // Revoke temporary photo URLs
     useEffect(() => {
         return () => {
             photosPreview.forEach((url) => URL.revokeObjectURL(url));
         };
     }, [photosPreview]);
 
+    // Redirect after successful update
     useEffect(() => {
         if (!updatedProduct) return;
 
@@ -112,8 +137,12 @@ const UpdateProduct = () => {
     const loadCategories = async () => {
         try {
             const res: ApiResponse<Category[]> = await getCategories();
+
             if (res.error) {
-                setValues((prev) => ({ ...prev, error: res.error || "" }));
+                setValues((prev) => ({
+                    ...prev,
+                    error: res.error || "",
+                }));
                 return;
             }
 
@@ -138,13 +167,22 @@ const UpdateProduct = () => {
                     ...prev,
                     error: res.error ?? "Failed to load product",
                 }));
-
                 return;
             }
 
             const product = res.data;
+
             setProduct(product);
+
+            // Detect whether the existing product has a standard or custom size
+            setSizeType(
+                product.size && !STANDARD_SIZES.includes(product.size)
+                    ? "custom"
+                    : "standard"
+            );
+
             const fd = new FormData();
+
             fd.set("name", product.name ?? "");
             fd.set("price", product.price?.toString() ?? "");
             fd.set("category", product.category?._id ?? "");
@@ -186,38 +224,63 @@ const UpdateProduct = () => {
                 if (!formData.current) return;
 
                 const value = event.target.value;
+
                 formData.current.set(field, value);
-                setValues((prev) => ({ ...prev, [field]: value }));
+
+                setValues((prev) => ({
+                    ...prev,
+                    [field]: value,
+                }));
             };
 
+    // Handle dropdown changes
     const handleSelectChange =
         (field: ProductFormField) =>
             (event: SelectChangeEvent<string>) => {
                 if (!formData.current) return;
 
                 const value = event.target.value;
+
                 formData.current.set(field, value);
-                setValues((prev) => ({ ...prev, [field]: value }));
+
+                setValues((prev) => ({
+                    ...prev,
+                    [field]: value,
+                }));
             };
 
     const handleCategoryChange = (event: SelectChangeEvent<string>) => {
         if (!formData.current) return;
+
         const value = event.target.value;
+
         formData.current.set("category", value);
-        setValues((prev) => ({ ...prev, category: value }));
+
+        setValues((prev) => ({
+            ...prev,
+            category: value,
+        }));
     };
 
-    const handlePhotoFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // Handle photo uploads
+    const handlePhotoFileChange = (
+        event: React.ChangeEvent<HTMLInputElement>
+    ) => {
         if (!formData.current) return;
 
         const files = Array.from(event.target.files ?? []);
+
         if (!files.length) return;
 
         for (const file of files) {
             if (!file.type.startsWith("image/")) {
-                setValues((prev) => ({ ...prev, error: "File must be an image" }));
+                setValues((prev) => ({
+                    ...prev,
+                    error: "File must be an image",
+                }));
                 return;
             }
+
             if (file.size > 2 * 1024 * 1024) {
                 setValues((prev) => ({
                     ...prev,
@@ -228,7 +291,10 @@ const UpdateProduct = () => {
         }
 
         formData.current.delete("photos");
-        files.forEach((file) => formData.current!.append("photos", file));
+
+        files.forEach((file) => {
+            formData.current!.append("photos", file);
+        });
 
         setValues((prev) => ({
             ...prev,
@@ -241,6 +307,7 @@ const UpdateProduct = () => {
 
     const clickSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
+
         if (!productId || !formData.current) return;
 
         setValues((prev) => ({
@@ -272,7 +339,9 @@ const UpdateProduct = () => {
                 ...prev,
                 updatedProduct: true,
                 updatedProductName:
-                    typeof rawName === "object" ? rawName?.en : rawName ?? "",
+                    typeof rawName === "object"
+                        ? rawName?.en
+                        : rawName ?? "",
                 loading: false,
             }));
         } catch {
@@ -283,12 +352,21 @@ const UpdateProduct = () => {
             }));
         }
     };
-    const productPhoto = photosPreview.length > 0
-        ? {
-            _id: product?._id ?? "",
-            photos: photosPreview.map((url) => ({ url })),
-        }
-        : product;
+
+    const productPhoto =
+        photosPreview.length > 0
+            ? {
+                _id: product?._id ?? "",
+                photos: photosPreview.map((url) => ({ url })),
+            }
+            : product;
+
+    if (!auth) {
+        return <Navigate to="/signin" replace />;
+    }
+
+    const { user, token } = auth;
+
     return (
         <Layout
             title="Update product"
@@ -313,9 +391,15 @@ const UpdateProduct = () => {
                     <Box
                         component="form"
                         onSubmit={clickSubmit}
-                        sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: 2,
+                        }}
                     >
-                        <Typography variant="h6">Painting Photo</Typography>
+                        <Typography variant="h6">
+                            Painting Photo
+                        </Typography>
 
                         <Box
                             sx={{
@@ -368,10 +452,15 @@ const UpdateProduct = () => {
 
                         <FormControl fullWidth>
                             <InputLabel>Category</InputLabel>
-                            <Select value={category} label="Category" onChange={handleCategoryChange}>
+                            <Select
+                                value={category}
+                                label="Category"
+                                onChange={handleCategoryChange}
+                            >
                                 <MenuItem value="">
                                     <em>Please select</em>
                                 </MenuItem>
+
                                 {categories.map((c) => (
                                     <MenuItem key={c._id} value={c._id}>
                                         {c.name}
@@ -406,94 +495,84 @@ const UpdateProduct = () => {
                                 <MenuItem value="">
                                     <em>Please select</em>
                                 </MenuItem>
-                                <MenuItem value="Watercolour">Watercolour</MenuItem>
+                                <MenuItem value="Watercolour">
+                                    Watercolour
+                                </MenuItem>
                                 <MenuItem value="Acrylic">Acrylic</MenuItem>
-                                <MenuItem value="Oil pastel">Oil pastel</MenuItem>
+                                <MenuItem value="Oil pastel">
+                                    Oil pastel
+                                </MenuItem>
                                 <MenuItem value="Gouache">Gouache</MenuItem>
                                 <MenuItem value="Ink">Ink</MenuItem>
                                 <MenuItem value="Charcoal">Charcoal</MenuItem>
-                                <MenuItem value="Mixed media">Mixed media</MenuItem>
+                                <MenuItem value="Mixed media">
+                                    Mixed media
+                                </MenuItem>
                             </Select>
                         </FormControl>
 
-
+                        {/* Painting size */}
                         <FormControl fullWidth>
                             <InputLabel>Size</InputLabel>
                             <Select
-                                value={size}
+                                value={
+                                    sizeType === "custom" ? "custom" : size || ""
+                                }
                                 label="Size"
-                                onChange={handleSelectChange("size")}
+                                onChange={(event) => {
+                                    const value = event.target.value;
+
+                                    if (value === "custom") {
+                                        setSizeType("custom");
+
+                                        formData.current?.set("size", "");
+
+                                        setValues((prev) => ({
+                                            ...prev,
+                                            size: "",
+                                        }));
+                                    } else {
+                                        setSizeType("standard");
+
+                                        formData.current?.set("size", value);
+
+                                        setValues((prev) => ({
+                                            ...prev,
+                                            size: value,
+                                        }));
+                                    }
+                                }}
                             >
                                 <MenuItem value="">
                                     <em>Please select</em>
                                 </MenuItem>
-                                <MenuItem value="26cm X 36cm">
-                                    26cm X 36cm
-                                </MenuItem>
-                                <MenuItem value="30cm X 26cm">
-                                    30cm X 26cm
-                                </MenuItem>
-                                <MenuItem value="30cm X 30cm">
-                                    30cm X 30cm
-                                </MenuItem>
-                                <MenuItem value="30cm X 42cm">
-                                    30cm X 42cm
-                                </MenuItem>
-                                <MenuItem value="31cm X 41cm">
-                                    31cm X 41cm
-                                </MenuItem>
-                                <MenuItem value="36cm x 51cm">
-                                    36cm x 51cm
-                                </MenuItem>
-                                <MenuItem value="36cm x 26cm">
-                                    36cm x 26cm
-                                </MenuItem>
-                                <MenuItem value="38cm x 46cm">
-                                    38cm x 46cm
-                                </MenuItem>
-                                <MenuItem value="40cm x 40cm">
-                                    40cm x 40cm
-                                </MenuItem>
-                                <MenuItem value="41cm x 31cm">
-                                    41cm x 31cm
-                                </MenuItem>
-                                <MenuItem value="41cm x 51cm">
-                                    41cm x 51cm
-                                </MenuItem>
-                                <MenuItem value="46cm x 61cm">
-                                    46cm x 61cm
-                                </MenuItem>
-                                <MenuItem value="46cm x 55cm">
-                                    46cm x 55cm
-                                </MenuItem>
-                                <MenuItem value="50cm x 50cm">
-                                    50cm x 50cm
-                                </MenuItem>
-                                <MenuItem value="50cm x 61cm">
-                                    50cm x 61cm
-                                </MenuItem>
-                                <MenuItem value="51cm x 36cm">
-                                    51cm x 36cm
-                                </MenuItem>
-                                <MenuItem value="51cm x 41cm">
-                                    51cm x 41cm
-                                </MenuItem>
-                                <MenuItem value="55cm x 46cm">
-                                    55cm x 46cm</MenuItem>
-                                <MenuItem value="60cm x 60cm">
-                                    60cm x 60cm
-                                </MenuItem>
-                                <MenuItem value="61cm x 46cm">
-                                    61cm x 46cm
-                                </MenuItem>
-                                <MenuItem value="61cm x 50cm">
-                                    61cm x 50cm
-                                </MenuItem>
-                                <MenuItem value="73cm x 116cm">
-                                    73cm x 116cm
+
+                                {STANDARD_SIZES.map((paintingSize) => (
+                                    <MenuItem
+                                        key={paintingSize}
+                                        value={paintingSize}
+                                    >
+                                        {paintingSize}
+                                    </MenuItem>
+                                ))}
+
+                                <MenuItem value="custom">
+                                    <em>Custom size...</em>
                                 </MenuItem>
                             </Select>
                         </FormControl>
+
+                        {sizeType === "custom" && (
+                            <TextField
+                                label="Custom painting size"
+                                placeholder="e.g. 45 x 60 cm, 18 x 24 inches"
+                                value={size}
+                                onChange={handleInputChange("size")}
+                                fullWidth
+                                required
+                            />
+                        )}
+
                         <FormControl fullWidth>
                             <InputLabel>Framing</InputLabel>
                             <Select
@@ -504,8 +583,12 @@ const UpdateProduct = () => {
                                 <MenuItem value="">
                                     <em>Please select</em>
                                 </MenuItem>
-                                <MenuItem value="Unframed">Unframed</MenuItem>
-                                <MenuItem value="Ready to hang">Ready to hang</MenuItem>
+                                <MenuItem value="Unframed">
+                                    Unframed
+                                </MenuItem>
+                                <MenuItem value="Ready to hang">
+                                    Ready to hang
+                                </MenuItem>
                             </Select>
                         </FormControl>
 
@@ -518,7 +601,9 @@ const UpdateProduct = () => {
                             fullWidth
                         />
 
-                        <Typography>Only required for shipping:</Typography>
+                        <Typography>
+                            Only required for shipping:
+                        </Typography>
 
                         <TextField
                             label="Weight (grams)"
