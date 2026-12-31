@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { requireSignin, isAuth, isAdmin } from "../auth/auth.controller.js";
-import { userById, read, update, purchaseHistory } from "./user.controller.js";
+import { userById, read, update } from "./user.controller.js";
 
 const router = Router();
 
@@ -14,7 +14,6 @@ router.get("/admin/:userId", requireSignin, isAuth, isAdmin, (req, res) => {
 
 router.get("/users/:userId", requireSignin, isAuth, read);
 router.put("/users/:userId", requireSignin, isAuth, update);
-router.get("/orders/by/user/:userId", requireSignin, isAuth, purchaseHistory);
 
 
 export default router;

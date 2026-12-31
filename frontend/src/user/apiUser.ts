@@ -1,5 +1,5 @@
 import { API } from "../config";
-import type { IUser, IAuthData, IOrder, ApiResponse } from "../types";
+import type { IUser, IAuthData, ApiResponse } from "../types";
 
 export const read = async (
   userId: string,
@@ -66,30 +66,4 @@ export const updateUser = (
     } catch (err) {
         console.error("updateUser localStorage error:", err);
     }
-};
-
-export const getPurchaseHistory = async (
-  userId: string,
-  token?: string | null
-): Promise<ApiResponse<IOrder[]>> => {
-  try {
-    const res = await fetch(`${API}/orders/by/user/${userId}`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-
-    if (!res.ok) {
-      const text = await res.text();
-      return { error: `API error: ${res.status} - ${text}` };
-    }
-
-    const orders: IOrder[] = await res.json();
-    return { data: orders };
-  } catch (err: any) {
-    return { error: err?.message || "Failed to load purchase history" };
-  }
 };

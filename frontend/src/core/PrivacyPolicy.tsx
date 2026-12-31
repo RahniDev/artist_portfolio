@@ -11,7 +11,6 @@ const PrivacyPolicy = () => {
       <Typography variant="h1" sx={{pb: 4}}>{t("privacy_policy_header")}</Typography>
       <Typography variant="body1">{t("privacy_policy_intro")}</Typography>
       <Typography variant="body1">{t("privacy_policy_info")}</Typography>
-      <Typography variant="body1">{t("privacy_policy_payment")}</Typography>
       <Typography variant="body1">{t("privacy_policy_use")}</Typography>
       <Typography variant="body1">{t("privacy_policy_sharing")}</Typography>
       <Typography variant="body1">{t("privacy_policy_newsletter")}</Typography>

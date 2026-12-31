@@ -66,9 +66,7 @@ const UpdateProduct = () => {
     const [values, setValues] = useState<UpdateProductValues>({
         name: "",
         price: "",
-        weight: "",
         size: "",
-        length: "",
         categories: [],
         category: "",
         photos: [],
@@ -190,9 +188,7 @@ const UpdateProduct = () => {
             fd.set("medium", product.medium ?? "");
             fd.set("framing", product.framing ?? "");
             fd.set("additionalDetails", product.additionalDetails ?? "");
-            fd.set("weight", product.weight?.toString() ?? "");
             fd.set("size", product.size?.toString() ?? "");
-            fd.set("length", product.length?.toString() ?? "");
 
             formData.current = fd;
 
@@ -205,9 +201,7 @@ const UpdateProduct = () => {
                 medium: product.medium ?? "",
                 framing: product.framing ?? "",
                 additionalDetails: product.additionalDetails ?? "",
-                weight: product.weight?.toString() ?? "",
                 size: product.size?.toString() ?? "",
-                length: product.length?.toString() ?? "",
             }));
         } catch {
             setValues((prev) => ({
@@ -219,7 +213,7 @@ const UpdateProduct = () => {
     };
 
     const handleInputChange =
-        (field: ProductFormField) =>
+        (field: ProductFormField | "price") =>
             (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
                 if (!formData.current) return;
 
@@ -447,7 +441,6 @@ const UpdateProduct = () => {
                             value={price}
                             onChange={handleInputChange("price")}
                             fullWidth
-                            required
                         />
 
                         <FormControl fullWidth>
@@ -598,26 +591,6 @@ const UpdateProduct = () => {
                             onChange={handleInputChange("additionalDetails")}
                             multiline
                             rows={4}
-                            fullWidth
-                        />
-
-                        <Typography>
-                            Only required for shipping:
-                        </Typography>
-
-                        <TextField
-                            label="Weight (grams)"
-                            type="number"
-                            value={values.weight}
-                            onChange={handleInputChange("weight")}
-                            fullWidth
-                        />
-
-                        <TextField
-                            label="Length (cm)"
-                            type="number"
-                            value={values.length}
-                            onChange={handleInputChange("length")}
                             fullWidth
                         />
 

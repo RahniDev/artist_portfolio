@@ -51,9 +51,7 @@ const AddProduct: React.FC = () => {
   const [values, setValues] = useState<AddProductValues>({
     name: "Untitled",
     price: "",
-    weight: "",
     size: "",
-    length: "",
     categories: [],
     category: "",
     photos: [],
@@ -131,7 +129,7 @@ const AddProduct: React.FC = () => {
   }, [imgPreviews]);
 
   const handleInputChange =
-    (field: ProductFormField) =>
+    (field: ProductFormField | "price") =>
       (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         if (!formData.current) {
           return;
@@ -263,10 +261,6 @@ const AddProduct: React.FC = () => {
       price: "",
       size: "",
       category: "",
-      weight: "",
-      width: "",
-      height: "",
-      length: "",
       photos: [],
       additionalDetails: "",
       material: "",
@@ -476,7 +470,6 @@ const AddProduct: React.FC = () => {
               type="number"
               value={price}
               onChange={handleInputChange("price")}
-              required
               fullWidth
             />
 
@@ -662,26 +655,6 @@ const AddProduct: React.FC = () => {
               )}
               multiline
               rows={4}
-              fullWidth
-            />
-
-            <Typography>
-              Only required for shipping:
-            </Typography>
-
-            <TextField
-              label="Weight (grams)"
-              type="number"
-              value={values.weight}
-              onChange={handleInputChange("weight")}
-              fullWidth
-            />
-
-            <TextField
-              label="Length (cm)"
-              type="number"
-              value={values.length}
-              onChange={handleInputChange("length")}
               fullWidth
             />
 

@@ -2,11 +2,6 @@ import type {
   IProduct,
   Category,
   IFilterParams,
-  IOrder,
-  CreateOrderInput,
-  IBraintreePaymentData,
-  BraintreeTransaction,
-  BraintreeTokenResponse,
   FilterResponse,
   ApiResponse
 } from "../types";
@@ -114,88 +109,3 @@ export const listSearchedProducts = async (
     return { error: "Search failed" };
   }
 };
-
-export const createOrder = async ({
-  token,
-  orderData
-}: {
-  userId?: string | null;
-  token?: string | null;
-  orderData: CreateOrderInput;
-}): Promise<ApiResponse<IOrder>> => {
-  try {
-    const url = addLanguageParam(`${API}/orders/create`);
-    const res = await fetch(
-      url,
-      {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          Authorization: token ? `Bearer ${token}` : "",
-        },
-        body: JSON.stringify({
-          order: orderData
-        }),
-      }
-    );
-
-    if (!res.ok) {
-      const text = await res.text();
-      return { error: text };
-    }
-    return await res.json();
-  }
-  catch (err: unknown) {
-  return {
-    error: err instanceof Error ? err.message : "An unknown error occurred",
-  };
-}
-};
-
-export async function processPayment(
-  paymentData: IBraintreePaymentData,
-  token?: string | null
-): Promise<ApiResponse<BraintreeTransaction>> {
-  const url = addLanguageParam(`${API}/braintree/payment`);
-  return fetchJSON<BraintreeTransaction>(
-    url,
-    {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        ...(token && { Authorization: `Bearer ${token}` }),
-      },
-      body: JSON.stringify(paymentData),
-    }
-  );
-}
-
-export async function getBraintreeClientToken(
-  token?: string | null
-): Promise<BraintreeTokenResponse> {
-  try {
-    const url = addLanguageParam(`${API}/braintree/getToken`);
-    const res = await fetch(url, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        ...(token && { Authorization: `Bearer ${token}` }),
-      },
-    });
-
-    if (!res.ok) {
-      const text = await res.text();
-      return {
-        error: `API error: ${res.status} ${res.statusText} - ${text}`,
-      };
-    }
-
-    const data = await res.json();
-    return { clientToken: data.clientToken };
-  } catch (err: unknown) {
-    return { error: err instanceof Error ? err.message : "Failed to get Braintree token" };
-  }
-}

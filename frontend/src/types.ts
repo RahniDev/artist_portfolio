@@ -33,18 +33,6 @@ export interface ShowImageProps {
   onImageClick?: (src: string) => void;
 }
 
-export interface CheckoutState {
-  loading: boolean;
-  success: boolean;
-  clientToken: string | null;
-  error: string;
-  address: Address;
-  email: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-}
-
 export interface ContactFormState {
   name: string;
   email: string;
@@ -52,26 +40,6 @@ export interface ContactFormState {
   loading: boolean;
   success: boolean | null;
   error: string | null;
-}
-
-export interface Address {
-  street1: string;
-  street2?: string;
-  city: string;
-  state: string;
-  zip: string;
-  country: string;
-  full: string;
-}
-
-export interface PhotonPlace {
-  properties: {
-    name?: string;
-    city?: string;
-    zip?: string;
-    state: string,
-    country?: string;
-  };
 }
 
 export interface ListProductsProps {
@@ -93,14 +61,9 @@ export interface ManageProductRowProps {
 export type ProductFormField =
   | "name"
   | "description"
-  | "price"
   | "category"
-  | "shipping"
-  | "quantity"
   | "photo"
-  | "weight"
   | "size"
-  | "length"
   | "framing"
   | "additionalDetails"
   | "medium"
@@ -109,12 +72,9 @@ export type ProductFormField =
 export interface ProductFormBase {
   name: string;
   price: string;
-  weight: string;
   size: string;
-  length: string;
   categories: Category[];
   category: string;
-  quantity?: string;
   material: string;
   framing: string;
   medium: string;
@@ -134,42 +94,6 @@ export interface UpdateProductValues extends ProductFormBase {
   photos: File[] | [];
   updatedProduct: boolean;
   updatedProductName?: string;
-}
-
-export interface OrderItem {
-  _id: string;
-  product: string; // product ID reference
-  name: string;
-  price: number;
-  count: number;
-  weight: number;
-  width: number;
-  height: number;
-  length: number;
-}
-
-export interface CreateOrderInput {
-  products: OrderItem[];
-  transaction_id: string;
-  amount: number;
-  address: string;
-  firstName: string;
-  lastName: string;
-  email: string,
-  phone: string;
-  status: string;
-  user: string | null;
-}
-
-export interface SelectedShipping {
-  id: string;
-  type: string;
-  carrier: string;
-  service: string;
-  rate: string;
-  currency: string;
-  insuranceValue: string;
-  deliveryEstimate: string;
 }
 
 export interface ApiResponse<T = any> {
@@ -212,14 +136,8 @@ export interface IProduct {
   };
   price: number;
   category: any;
-  quantity: number;
-  sold: number;
   photos?: any;
   photoCount?: number;
-  weight?: number;
-  width?: number;
-  height?: number;
-  length?: number;
   count?: number;
   material?: string;
   medium?: string;
@@ -255,38 +173,6 @@ export interface IUser {
 export interface IAuthData {
   token: string;
   user: IUser;
-}
-
-export interface IOrder {
-  _id: string;
-  products: CartItem[];
-  transaction_id: string;
-  amount: number;
-  address: string;
-  status: string;
-  firstName: string;
-  lastName: string;
-  user: IUser;
-  createdAt: number;
-}
-
-export interface IBraintreePaymentData {
-  paymentMethodNonce: string;
-  amount: string | number;
-}
-
-export interface BraintreeTransaction {
-  transaction: {
-    id: string;
-    amount: number | string;
-    [key: string]: any;
-  };
-  [key: string]: any;
-}
-
-export interface BraintreeTokenResponse {
-  clientToken?: string;
-  error?: string;
 }
 
 export interface IFilterParams {
@@ -332,10 +218,6 @@ export interface Product {
   createdAt?: string;
 }
 
-export interface Order {
-  _id: string;
-  products: Product[];
-}
 
 export interface ProfileState {
   name: string;
@@ -343,10 +225,6 @@ export interface ProfileState {
   password: string;
   error: boolean;
   success: boolean;
-}
-
-export interface SoldBadgeProps {
-  quantity: number;
 }
 
 export type LightingMode = "daylight" | "evening" | "gallery";
@@ -385,20 +263,6 @@ export interface FooterData {
   category?: string;
 }
 
-export interface CheckoutProps {
-  products: CartItem[];
-  setRun?: React.Dispatch<React.SetStateAction<boolean>>;
-  run?: boolean;
-}
-
-export interface CheckoutData {
-  loading: boolean;
-  success: boolean;
-  clientToken: string | null;
-  error: string;
-  address: string;
-}
-
 export interface CheckboxProps {
   categories: Category[];
   handleFilters: (selected: string[]) => void;
@@ -414,39 +278,6 @@ export interface FooterProps {
   textColor?: string;
 };
 
-export interface CartItem {
-  _id: string;
-  name: string;
-  price: number;
-  weight: number;
-  length: number;
-  width: number;
-  height: number;
-  count: number;
-  description: string;
-  shipping: boolean;
-  sold: number;
-  category: string;
-  product: string;
-}
-
-export interface ShippingRatesProps {
-  cartItems: CartItem[];
-  address: Address;
-  onSelectRate: (rate: any) => void;
-}
-
-export interface IRate {
-  id: string;
-  type: string;
-  carrier: string;
-  service: string;
-  rate: string;
-  currency: string;
-  insuranceValue: string;
-  deliveryEstimate: string;
-}
-
 export interface CardProps {
   product: IProduct;
   showViewProductButton?: boolean;
@@ -460,11 +291,6 @@ export interface CardProps {
   secondaryColor?: string;
 }
 
-export interface AddToCartButtonProps {
-  product: CartItem;
-  redirect?: boolean;
-  className?: string;
-}
 
 export interface PrivateRouteProps {
   children: React.ReactElement;

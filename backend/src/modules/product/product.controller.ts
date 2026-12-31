@@ -366,24 +366,6 @@ export const listSearch = async (req: Request, res: Response) => {
     }
 };
 
-export const decreaseQuantity = async (req: Request, res: Response, next: NextFunction) => {
-    const bulkOps = req.body.order.products.map(
-        (item: { product: string; count: number }) => ({
-            updateOne: {
-                filter: { _id: item.product },
-                update: { $inc: { quantity: -item.count, sold: item.count } }
-            }
-        })
-    );
-
-    try {
-        await Product.bulkWrite(bulkOps);
-        next();
-    } catch (error) {
-        return res.status(400).json({ error: "Could not update product" });
-    }
-};
-
 const sizeFilter = (sizes: string[]) => {
     const conditions: any[] = [];
 

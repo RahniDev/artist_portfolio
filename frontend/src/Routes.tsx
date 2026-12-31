@@ -9,7 +9,6 @@ import AddCategory from "./admin/AddCategory";
 import AddProduct from "./admin/AddProduct";
 import Product from "./core/Product";
 import Category from "./core/Category";
-import Orders from './admin/Orders';
 import Profile from "./user/Profile";
 import ManageProducts from './admin/ManageProducts';
 import UpdateProduct from './admin/UpdateProduct'
@@ -68,14 +67,6 @@ const AppRoutes: React.FC = () => {
           element={
             <AdminRoute>
               <AddProduct />
-            </AdminRoute>
-          }
-        />
-        <Route
-          path="/admin/orders"
-          element={
-            <AdminRoute>
-              <Orders />
             </AdminRoute>
           }
         />

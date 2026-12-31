@@ -1,4 +1,3 @@
-// constants/productOptions.ts
 export const PAINTING_SIZES = [
   "26cm x 36cm",
   "30cm x 26cm",

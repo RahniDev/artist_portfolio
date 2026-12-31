@@ -17,8 +17,6 @@ export interface IProduct {
   };
   price: number;
   category: Types.ObjectId;
-  quantity: number;
-  sold: number;
   photos: {
     key: string;
     contentType: string;
@@ -32,9 +30,7 @@ export interface IProduct {
   }[];
   material: string;
   medium: string;
-  weight: number;
   size: string;
-  length: number;
   framing: string;
   additionalDetails: string;
   quality: string;
@@ -62,13 +58,6 @@ const productSchema = new Schema<IProductDocument>({
     ref: "Category",
     required: true
   },
-  quantity: {
-    type: Number
-  },
-  sold: {
-    type: Number,
-    default: 0
-  },
   photos: [{
     key: String,
     contentType: String,
@@ -80,10 +69,6 @@ const productSchema = new Schema<IProductDocument>({
       xl: String
     }
   }],
-  weight: {
-    type: Number, // grams
-    required: true
-  },
   material: {
     type: String,
     required: true,
@@ -99,7 +84,6 @@ const productSchema = new Schema<IProductDocument>({
     required: true,
     trim: true,
   },
-  length: Number,
   framing: {
     type: String,
     enum: ["Unframed", "Ready to hang"],

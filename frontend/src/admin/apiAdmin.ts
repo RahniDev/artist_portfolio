@@ -1,5 +1,5 @@
 import { API } from '../config';
-import type { IOrder, IProduct, CategoryInput, Category, ApiResponse, Product } from '../types';
+import type { IProduct, CategoryInput, Category, ApiResponse, Product } from '../types';
 import { store } from '../redux/store';
 
 const getCurrentLanguage = (): string => {
@@ -103,62 +103,6 @@ export const getCategories = async (): Promise<ApiResponse<Category[]>> => {
     } catch (err) {
         console.error(err);
         return { error: "Network error while fetching categories" };
-    }
-};
-
-export const listOrders = async (
-    userId: string,
-    token: string
-): Promise<ApiResponse<IOrder[]>> => {
-    try {
-        const res = await fetch(`${API}/orders/list/${userId}`, {
-            method: "GET",
-            headers: {
-                Accept: "application/json",
-                Authorization: `Bearer ${token}`,
-            },
-        });
-        const data = await res.json();
-        return data;
-    } catch (err) {
-        console.error(err);
-        return { error: "Failed to fetch orders" };
-    }
-};
-
-export const getStatusValues = async (
-    userId: string,
-    token: string
-): Promise<string[]> => {
-    const res = await fetch(`${API}/orders/status-values/${userId}`, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
-    const data = await res.json();
-    return data;
-};
-
-export const updateOrderStatus = async (
-    userId: string,
-    token: string,
-    orderId: string,
-    status: string
-): Promise<ApiResponse> => {
-    try {
-        const res = await fetch(`${API}/orders/${orderId}/status/${userId}`, {
-            method: 'PUT',
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify({ status, orderId }),
-        });
-        return await res.json();
-    } catch (err) {
-        console.error(err);
-        throw err;
     }
 };
 
